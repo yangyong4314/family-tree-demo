@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>宗源智谱 - 数字寻根与家族文化传承</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="status-bar">
+            <span class="time">9:41</span>
+            <span class="icons">📶 🔋</span>
+        </div>
+        
+        <div class="mini-program-header" id="navHeader">
+            <span class="nav-title" id="navTitle">宗源智谱</span>
+        </div>
+
+        <div class="page-container" id="pageContainer">
+            <div class="page page-home active" id="pageHome">
+                <div class="hero-section">
+                    <div class="hero-bg"></div>
+                    <div class="hero-content">
+                        <h1 class="app-title">宗源智谱</h1>
+                        <p class="app-slogan">探寻血脉根源，传承家族文化</p>
+                    </div>
+                </div>
+
+                <div class="search-section">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="surnameSearch" placeholder="输入姓氏，追溯千年血脉..." autocomplete="off">
+                        <button class="search-btn" id="searchBtn">寻根</button>
+                    </div>
+                    <div class="hot-surnames">
+                        <span class="hot-label">热门姓氏：</span>
+                        <span class="surname-tag" data-surname="李">李</span>
+                        <span class="surname-tag" data-surname="王">王</span>
+                        <span class="surname-tag" data-surname="张">张</span>
+                        <span class="surname-tag" data-surname="刘">刘</span>
+                        <span class="surname-tag" data-surname="陈">陈</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <div class="action-card" data-action="myFamily">
+                        <div class="action-icon">🌳</div>
+                        <div class="action-text">我的家族</div>
+                    </div>
+                    <div class="action-card" data-action="memorial">
+                        <div class="action-icon">🕯️</div>
+                        <div class="action-text">祭祀纪念</div>
+                    </div>
+                    <div class="action-card" data-action="reminder">
+                        <div class="action-icon">🎂</div>
+                        <div class="action-text">生日提醒</div>
+                    </div>
+                    <div class="action-card" data-action="create">
+                        <div class="action-icon">➕</div>
+                        <div class="action-text">创建家族</div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2>姓氏文化</h2>
+                    </div>
+                    <div class="culture-cards">
+                        <div class="culture-card" data-surname="李">
+                            <div class="culture-surname">李</div>
+                            <div class="culture-info">
+                                <div class="culture-title">李姓溯源</div>
+                                <div class="culture-desc">出自嬴姓，皋陶之后，理官为姓</div>
+                            </div>
+                        </div>
+                        <div class="culture-card" data-surname="王">
+                            <div class="culture-surname">王</div>
+                            <div class="culture-info">
+                                <div class="culture-title">王姓溯源</div>
+                                <div class="culture-desc">出自姬姓，王者之后，以爵为氏</div>
+                            </div>
+                        </div>
+                        <div class="culture-card" data-surname="张">
+                            <div class="culture-surname">张</div>
+                            <div class="culture-info">
+                                <div class="culture-title">张姓溯源</div>
+                                <div class="culture-desc">黄帝之孙挥，观弧制矢，赐姓张</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2>推荐家族</h2>
+                    </div>
+                    <div class="family-list" id="familyList">
+                    </div>
+                </div>
+            </div>
+
+            <div class="page page-surname-result" id="pageSurnameResult">
+                <div class="surname-hero" id="surnameHero">
+                    <div class="surname-char" id="surnameChar">李</div>
+                    <div class="surname-stats">
+                        <div class="stat-item">
+                            <div class="stat-num" id="population">1.01亿</div>
+                            <div class="stat-label">人口数量</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num" id="ranking">2</div>
+                            <div class="stat-label">姓氏排名</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-num" id="history">3000+</div>
+                            <div class="stat-label">年历史</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2>姓氏起源</h2>
+                    </div>
+                    <div class="origin-content" id="originContent"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2>迁徙路线</h2>
+                    </div>
+                    <div class="migration-map" id="migrationMap">
+                        <div class="map-timeline" id="mapTimeline"></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2>郡望堂号</h2>
+                    </div>
+                    <div class="tags-container" id="countyTags"></div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2>同姓家族</h2>
+                    </div>
+                    <div class="family-list" id="sameSurnameFamilies"></div>
+                </div>
+
+                <button class="bottom-btn" id="findClanBtn">🔍 查找宗亲</button>
+            </div>
+
+            <div class="page page-family-tree" id="pageFamilyTree">
+                <div class="tree-header">
+                    <h2 id="treeFamilyName">家族树</h2>
+                    <p id="treeFamilyDesc">血脉相连，代代相传</p>
+                </div>
+                <div class="tree-container" id="treeContainer"></div>
+                <div class="tree-legend">
+                    <span class="legend-item"><span class="legend-dot male"></span>男</span>
+                    <span class="legend-item"><span class="legend-dot female"></span>女</span>
+                    <span class="legend-item"><span class="legend-dot deceased"></span>已故</span>
+                    <span class="legend-item"><span class="legend-dot self"></span>本人</span>
+                </div>
+                <button class="bottom-btn" id="addMemberBtn">➕ 添加成员</button>
+            </div>
+
+            <div class="page page-member-detail" id="pageMemberDetail">
+                <div class="member-profile" id="memberProfile"></div>
+                <div class="section">
+                    <div class="section-header">
+                        <h2>个人信息</h2>
+                    </div>
+                    <div class="info-list" id="memberInfo"></div>
+                </div>
+                <div class="section" id="memorialSection">
+                    <div class="section-header">
+                        <h2>纪念信息</h2>
+                    </div>
+                    <div class="memorial-info" id="memorialInfo"></div>
+                    <button class="btn-secondary" id="navigateTombBtn">📍 导航祭扫</button>
+                </div>
+                <div class="action-btns">
+                    <button class="btn-secondary" id="editMemberBtn">✏️ 编辑信息</button>
+                    <button class="btn-secondary" id="addChildBtn">👶 添加子女</button>
+                </div>
+            </div>
+
+            <div class="page page-add-member" id="pageAddMember">
+                <div class="form-section">
+                    <h3 class="form-title">添加家族成员</h3>
+                    <div class="form-group">
+                        <label>姓名 *</label>
+                        <input type="text" id="memberName" placeholder="请输入姓名">
+                    </div>
+                    <div class="form-group">
+                        <label>性别 *</label>
+                        <div class="radio-group">
+                            <label class="radio-item">
+                                <input type="radio" name="gender" value="male" checked>
+                                <span>男</span>
+                            </label>
+                            <label class="radio-item">
+                                <input type="radio" name="gender" value="female">
+                                <span>女</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>出生日期</label>
+                        <input type="date" id="memberBirthday">
+                    </div>
+                    <div class="form-group">
+                        <label>与本人关系</label>
+                        <select id="memberRelation">
+                            <option value="child">子女</option>
+                            <option value="spouse">配偶</option>
+                            <option value="sibling">兄弟姐妹</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>是否已故</label>
+                        <label class="switch-item">
+                            <input type="checkbox" id="memberDeceased">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group deceased-only" id="deceasedFields" style="display:none;">
+                        <label>逝世日期</label>
+                        <input type="date" id="memberDeathDate">
+                    </div>
+                    <div class="form-group deceased-only" id="tombFields" style="display:none;">
+                        <label>墓地位置</label>
+                        <div class="location-input">
+                            <input type="text" id="tombLocation" placeholder="点击选择位置" readonly>
+                            <button class="location-btn" id="pickLocationBtn">📍 选择</button>
+                        </div>
+                    </div>
+                    <div class="form-group deceased-only" id="photoFields" style="display:none;">
+                        <label>照片</label>
+                        <div class="photo-upload" id="photoUpload">
+                            <span>📷 添加照片</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-btns">
+                    <button class="btn-cancel" id="cancelAddBtn">取消</button>
+                    <button class="btn-confirm" id="confirmAddBtn">确认添加</button>
+                </div>
+            </div>
+
+            <div class="page page-search-clan" id="pageSearchClan">
+                <div class="search-form">
+                    <h3>查找宗亲</h3>
+                    <div class="form-group">
+                        <label>姓氏</label>
+                        <input type="text" id="clanSurname" placeholder="请输入姓氏">
+                    </div>
+                    <div class="form-group">
+                        <label>字辈（可选）</label>
+                        <input type="text" id="clanGeneration" placeholder="如：永、昌、世...">
+                    </div>
+                    <div class="form-group">
+                        <label>地区（可选）</label>
+                        <input type="text" id="clanRegion" placeholder="如：湖南长沙">
+                    </div>
+                    <button class="btn-primary" id="searchClanBtn">🔍 开始查找</button>
+                </div>
+                <div class="clan-results" id="clanResults"></div>
+            </div>
+
+            <div class="page page-apply-join" id="pageApplyJoin">
+                <div class="apply-form">
+                    <h3 id="applyFamilyTitle">申请加入家族</h3>
+                    <p class="apply-tip">请填写以下信息，等待家族管理员审核</p>
+                    <div class="form-group">
+                        <label>您的姓名 *</label>
+                        <input type="text" id="applyName" placeholder="请输入真实姓名">
+                    </div>
+                    <div class="form-group">
+                        <label>字辈</label>
+                        <input type="text" id="applyGeneration" placeholder="如：永、昌...">
+                    </div>
+                    <div class="form-group">
+                        <label>与家族关系说明 *</label>
+                        <textarea id="applyRelation" placeholder="请描述您的祖籍、已知的亲属关系等信息，以便审核..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>联系方式</label>
+                        <input type="tel" id="applyPhone" placeholder="手机号码">
+                    </div>
+                </div>
+                <div class="form-btns">
+                    <button class="btn-cancel" id="cancelApplyBtn">取消</button>
+                    <button class="btn-confirm" id="submitApplyBtn">提交申请</button>
+                </div>
+            </div>
+
+            <div class="page page-memorial" id="pageMemorial">
+                <div class="memorial-header">
+                    <h2>🕯️ 祭祀纪念</h2>
+                    <p>慎终追远，民德归厚</p>
+                </div>
+                <div class="memorial-tabs">
+                    <span class="mem-tab active" data-tab="ancestors">先祖纪念</span>
+                    <span class="mem-tab" data-tab="upcoming">祭扫提醒</span>
+                </div>
+                <div class="memorial-content" id="memorialContent"></div>
+            </div>
+
+            <div class="page page-reminder" id="pageReminder">
+                <div class="reminder-header">
+                    <h2>🎂 生日提醒</h2>
+                    <p>不忘亲人生日，传递家族温暖</p>
+                </div>
+                <div class="reminder-list" id="reminderList"></div>
+            </div>
+
+            <div class="page page-create-family" id="pageCreateFamily">
+                <div class="create-form">
+                    <h3>创建家族</h3>
+                    <div class="form-group">
+                        <label>家族名称 *</label>
+                        <input type="text" id="familyName" placeholder="如：湖南长沙李氏家族">
+                    </div>
+                    <div class="form-group">
+                        <label>姓氏 *</label>
+                        <input type="text" id="familySurname" placeholder="请输入本族姓氏">
+                    </div>
+                    <div class="form-group">
+                        <label>祖籍地</label>
+                        <input type="text" id="familyOrigin" placeholder="如：江西吉安">
+                    </div>
+                    <div class="form-group">
+                        <label>字辈谱</label>
+                        <textarea id="familyGenerations" placeholder="按顺序输入字辈，用逗号分隔...&#10;如：永,昌,世,德,光..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>家族简介</label>
+                        <textarea id="familyDesc" placeholder="简要介绍家族历史、迁徙历程等..."></textarea>
+                    </div>
+                </div>
+                <button class="btn-primary" id="createFamilyBtn">创建家族</button>
+            </div>
+
+            <div class="page page-success" id="pageSuccess">
+                <div class="success-content">
+                    <div class="success-icon">✅</div>
+                    <h2 id="successTitle">操作成功</h2>
+                    <p id="successMsg">您的申请已提交，请等待审核</p>
+                    <button class="btn-primary" id="successBackBtn">返回首页</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-bar">
+            <div class="tab-item active" data-page="pageHome">
+                <span class="tab-icon">🏠</span>
+                <span class="tab-label">首页</span>
+            </div>
+            <div class="tab-item" data-page="pageFamilyTree">
+                <span class="tab-icon">🌳</span>
+                <span class="tab-label">家族树</span>
+            </div>
+            <div class="tab-item" data-page="pageMemorial">
+                <span class="tab-icon">🕯️</span>
+                <span class="tab-label">纪念</span>
+            </div>
+            <div class="tab-item" data-page="pageReminder">
+                <span class="tab-icon">👤</span>
+                <span class="tab-label">我的</span>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
